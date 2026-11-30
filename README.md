@@ -2,7 +2,7 @@
 
 Demo de conciliación de ingresos (bancos BCP/BN ↔ SAP) para Capital Center. Datos 100% ficticios; SAP y bancos simulados.
 
-**Stack:** React 19 + TypeScript + Vite + Tailwind CSS v4 + Recharts.
+**Stack:** HTML + CSS + JavaScript (sin framework), servido con Vite y nginx.
 
 ```bash
 npm install

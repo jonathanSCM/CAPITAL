@@ -1,15 +1,626 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-    <title>Capital Financial Hub · Demo</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capital Financial Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#00463c;--g2:#0a5c4f;--lime:#e6f5c8;--coral:#ff6f59;--bg:#f3f6f5;--card:#fff;--ink:#10201c;--mut:#61716c;--line:#e1e8e5;--ok:#1d7a4c;--okb:#dcf0e4;--warn:#9a6200;--warnb:#fff2d8;--bad:#b3321f;--badb:#ffe4de;--info:#1f5f8b;--infob:#e1eef7}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font:14.5px/1.5 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;margin:0;line-height:1.15}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;min-height:38px}
+button:hover{border-color:#b9c6c1}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:1px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.bp{background:var(--g);border-color:var(--g);color:#fff;font-weight:600}.bp:hover{background:var(--g2)}
+.bc{background:var(--coral);border-color:var(--coral);color:#250b05;font-weight:600}
+.bs{min-height:32px;padding:5px 10px;font-size:13px}
+input,select{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--card);color:var(--ink);min-height:38px}
+
+/* Shell */
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.side{background:var(--g);color:#d7e9e3;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:16px 12px;overflow-y:auto}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 8px 16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--lime);color:var(--g);display:grid;place-items:center;font:700 15px "Inter Tight",Inter,sans-serif;flex:none}
+.brand b{display:block;color:#fff;font:600 15px/1.2 "Inter Tight",Inter,sans-serif}.brand small{color:#9cc5b9;font-size:12px}
+.nav{display:flex;flex-direction:column;gap:2px;margin-top:6px}
+.nav .sec{font-size:11.5px;color:#86b2a6;padding:14px 10px 4px;font-weight:600}
+.nav button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;color:#d7e9e3;font-size:14px;width:100%}
+.nav button:hover{background:rgba(255,255,255,.07)}
+.nav button.on{background:rgba(230,245,200,.17);color:#fff;font-weight:600}
+.nav button:focus-visible{outline:2px solid var(--lime)}
+.ic{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cnt{margin-left:auto;background:var(--coral);color:#250b05;border-radius:999px;font-size:11.5px;padding:0 7px;font-weight:700;line-height:19px}
+.cnt.n{background:rgba(230,245,200,.2);color:var(--lime)}
+.sidefoot{margin-top:auto;padding:14px 10px 4px;font-size:12px;color:#86b2a6;border-top:1px solid rgba(255,255,255,.12)}
+.sidefoot .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7be0a6;margin-right:6px}
+.mainc{display:flex;flex-direction:column;min-height:100vh}
+.top{display:flex;align-items:center;gap:14px;padding:10px 24px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;flex-wrap:wrap}
+.crumb{font-size:13px;color:var(--mut)}.crumb b{color:var(--ink);font-weight:600}
+.top .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap;background:var(--card)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.pill.pw i{background:#e0a31c}
+.user{display:flex;align-items:center;gap:8px;font-size:13px}
+.av{width:32px;height:32px;border-radius:50%;background:var(--lime);color:var(--g);display:grid;place-items:center;font-weight:700;font-size:13px}
+.bell{position:relative;min-height:36px;padding:6px 9px}
+.bell .cnt{position:absolute;top:-6px;right:-6px}
+.view{padding:22px 24px 40px;max-width:1360px;width:100%}
+.vh{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
+.vh h1{font-size:26px}.vh p{margin:4px 0 0;color:var(--mut);max-width:70ch}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* Cards */
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g21{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card h3{font-size:16px;margin-bottom:12px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card h3 small{font:400 12.5px Inter,sans-serif;color:var(--mut)}
+.kpi .l{font-size:13px;color:var(--mut)}
+.kpi .n{font:700 30px/1.1 "Inter Tight",Inter,sans-serif;margin:6px 0 4px;white-space:nowrap}
+.kpi .d{font-size:12.5px}
+.kpi.hl{background:var(--g);color:#fff;border-color:var(--g)}.kpi.hl .l,.kpi.hl .d{color:var(--lime)}
+.up{color:var(--ok)}.dn{color:var(--bad)}
+
+/* Tables */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-weight:600;color:var(--mut);font-size:12.5px;padding:10px 12px;border-bottom:1px solid var(--line);background:#f8faf9;white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:14px}
+tr:last-child td{border-bottom:0}
+tbody tr.ck{cursor:pointer}tbody tr.ck:hover{background:#f6faf8}tbody tr.sel{background:#eef6e2}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mut{color:var(--mut);font-size:12.5px}
+.mono{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:2px 9px;border-radius:999px;white-space:nowrap;font-weight:600}
+.t-ok{background:var(--okb);color:var(--ok)}.t-wa{background:var(--warnb);color:var(--warn)}.t-bad{background:var(--badb);color:var(--bad)}.t-in{background:var(--infob);color:var(--info)}.t-li{background:var(--lime);color:#2d4a0f}.t-gr{background:#eef1f0;color:var(--mut)}
+.conf{display:flex;align-items:center;gap:6px;font-size:12.5px;white-space:nowrap}
+.conf span{display:block;width:44px;height:6px;border-radius:3px;background:#e6ece9;overflow:hidden}
+.conf span i{display:block;height:100%;background:var(--ok)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--card);flex-wrap:wrap}
+.seg button{border:0;border-radius:0;min-height:36px;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--g);color:#fff}
+.empty{padding:30px;text-align:center;color:var(--mut)}
+
+/* Charts */
+.bars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;align-items:end;height:200px;padding-top:10px}
+.bcol{display:flex;flex-direction:column;justify-content:flex-end;height:100%;gap:6px;text-align:center}
+.bstack{display:flex;flex-direction:column-reverse;border-radius:6px 6px 0 0;overflow:hidden;min-height:2px}
+.bstack i{display:block}
+.bcol .v{font-size:12px;color:var(--mut);white-space:nowrap}
+.bcol .x{font-size:12.5px;border-top:1px solid var(--line);padding-top:6px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--mut);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.donut{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.donut svg{width:150px;height:150px;flex:none}
+.dl{display:grid;gap:6px;font-size:13px}
+.dl div{display:flex;gap:8px;align-items:center}.dl b{margin-left:auto;padding-left:12px}
+.meter{height:8px;background:#e6ece9;border-radius:4px;overflow:hidden}.meter i{display:block;height:100%;background:var(--g)}
+.tasks{list-style:none;margin:0;padding:0}
+.tasks li{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.tasks li:last-child{border-bottom:0}
+.tasks li button{margin-left:auto}
+.bank{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.bank:last-child{border-bottom:0}
+
+/* Drawer & modal */
+.scrim{position:fixed;inset:0;background:rgba(9,25,21,.38);z-index:40;display:none}
+.scrim.on{display:block}
+.drawer{position:fixed;top:0;right:0;height:100vh;width:min(560px,100vw);background:var(--card);z-index:50;box-shadow:-12px 0 40px rgba(0,0,0,.14);transform:translateX(105%);transition:transform .22s ease;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}
+.dh h2{font-size:24px}
+.dh .x{margin-left:auto}
+.db{padding:18px 22px;overflow-y:auto;flex:1}
+.df{padding:14px 22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;background:#fafcfb}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;font-size:14px;margin-bottom:16px}
+.kv dt{color:var(--mut)}.kv dd{margin:0}
+.blk{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.blk .h{font-weight:600;font-size:13px;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
+.blk.g{border-left:4px solid var(--g)}.blk.c{border-left:4px solid var(--coral)}.blk.a{border-left:4px solid #e0a31c}
+.ai{background:#f6fbef;border-color:#d4e9b5}
+.ai mark{background:#d9f0b0;padding:0 3px;border-radius:3px}
+.mail{white-space:pre-wrap;font-size:13px;color:#33433f}
+.steps{display:flex;gap:0;margin:4px 0 18px;flex-wrap:wrap}
+.steps div{flex:1;min-width:76px;text-align:center;font-size:11.5px;color:var(--mut);position:relative;padding-top:20px}
+.steps div::before{content:"";position:absolute;top:5px;left:50%;width:12px;height:12px;border-radius:50%;background:#dce4e1;transform:translateX(-50%);z-index:1}
+.steps div::after{content:"";position:absolute;top:10px;left:-50%;width:100%;height:2px;background:#dce4e1}
+.steps div:first-child::after{display:none}
+.steps .d{color:var(--ink)}.steps .d::before{background:var(--g)}.steps .d::after{background:var(--g)}
+.steps .c::before{background:var(--coral);box-shadow:0 0 0 4px var(--badb)}
+.choice{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:8px}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,calc(100vw - 24px));background:var(--card);border-radius:14px;z-index:60;display:none;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.modal.on{display:block}
+.modal .mh{padding:18px 20px;border-bottom:1px solid var(--line)}
+.modal .mb{padding:18px 20px}
+.modal .mf{padding:14px 20px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end}
+.opt{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:8px;cursor:pointer}
+.opt:has(input:checked){border-color:var(--g);background:#f2f8f5}
+.prog{list-style:none;padding:0;margin:0}
+.prog li{padding:7px 0;display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mut)}
+.prog li.d{color:var(--ink)}.prog li.d::before{content:"✓";color:var(--ok);font-weight:700}
+.prog li.w::before{content:"";width:12px;height:12px;border:2px solid var(--g);border-top-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+.prog li:not(.d):not(.w)::before{content:"·"}
+@keyframes spin{to{transform:rotate(360deg)}}
+.toasts{position:fixed;bottom:18px;right:18px;z-index:80;display:flex;flex-direction:column;gap:8px;max-width:min(380px,calc(100vw - 36px))}
+.toast{background:#10201c;color:#fff;border-radius:10px;padding:11px 14px;font-size:13.5px;box-shadow:0 8px 24px rgba(0,0,0,.2);border-left:4px solid var(--lime);animation:tin .2s ease}
+@keyframes tin{from{transform:translateY(8px);opacity:0}}
+.pulse{animation:pulse 1.2s infinite}@keyframes pulse{50%{opacity:.45}}
+
+/* Mail view */
+.mailg{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px}
+.thr{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.thr button{all:unset;box-sizing:border-box;display:block;width:100%;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+.thr button:hover,.thr button.on{background:#f2f8f5}
+.thr button:focus-visible{outline:2px solid var(--coral)}
+.msg{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--card)}
+.msg.in{background:#fbfdf8}
+.msg .mh2{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--mut);margin-bottom:6px;flex-wrap:wrap}
+
+/* Rules */
+.rule{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+.rule:last-child{border-bottom:0}
+.sw{all:unset;cursor:pointer;width:42px;height:24px;border-radius:12px;background:#cfd8d4;position:relative;flex:none;margin-top:2px}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}
+.sw.on{background:var(--g)}.sw.on::after{left:21px}
+.sw:disabled{opacity:.6;cursor:not-allowed}
+.sw:focus-visible{outline:3px solid var(--coral)}
+
+/* Login */
+.login{position:fixed;inset:0;z-index:100;background:var(--g);display:grid;place-items:center;padding:20px}
+.login.off{display:none}
+.lbox{background:var(--card);border-radius:16px;padding:30px;width:min(400px,100%)}
+.lbox h1{font-size:24px;margin:14px 0 4px}
+.lbox label{display:block;font-size:13px;color:var(--mut);margin:14px 0 4px}
+.lbox input{width:100%}
+.lbox .bp{width:100%;margin-top:18px;min-height:44px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.flow span{font-size:12px;background:#eef3f1;border-radius:999px;padding:3px 10px;color:var(--mut)}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g21,.g3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto;padding:10px}.brand{border:0;padding-bottom:6px}.nav{flex-direction:row;overflow-x:auto;gap:4px}.nav .sec,.sidefoot{display:none}.nav button{width:auto;white-space:nowrap}.mailg,.g2{grid-template-columns:minmax(0,1fr)}.view{padding:16px}.top{padding:10px 16px}.top .user span{display:none}}
+@media(max-width:520px){.g4{grid-template-columns:minmax(0,1fr)}.pill.hide{display:none}}
+</style>
+</head>
+<body>
+
+<div class="login" id="login">
+  <form class="lbox" id="lform">
+    <div class="logo">CF</div>
+    <h1>Capital Financial Hub</h1>
+    <div class="mut">Conciliación de ingresos integrada con SAP · Capital Center</div>
+    <label for="lu">Usuario</label><input id="lu" value="lucia.ramos@capitalcenter.pe" autocomplete="off">
+    <label for="lp">Contraseña</label><input id="lp" type="password" value="demo-demo" autocomplete="off">
+    <button class="bp" type="submit">Ingresar</button>
+    <p class="mut" style="margin:14px 0 0">Demo con datos ficticios. No se conecta a ningún banco ni a SAP real.</p>
+  </form>
+</div>
+
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="logo">CF</div><div><b>Capital Financial Hub</b><small>Capital Center</small></div></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="sidefoot"><div><span class="dot"></span>Última sincronización SAP <span id="sync">08:02</span></div><div style="margin-top:6px">ProShop Perú · v0.9 demo</div></div>
+  </aside>
+  <div class="mainc">
+    <header class="top">
+      <div class="crumb">Capital Center <span aria-hidden="true">/</span> <b id="crumb">Panel</b></div>
+      <div class="sp"></div>
+      <span class="pill hide" id="sapPill"><i></i>SAP S/4HANA · QAS</span>
+      <span class="pill hide">Semana 23–27 nov 2026</span>
+      <button class="bell" data-a="nav" data-v="correo" aria-label="Notificaciones"><svg class="ic" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg><span class="cnt" id="bellc"></span></button>
+      <div class="user"><div class="av">LR</div><span>Lucía Ramos<br><span class="mut">Cobranzas</span></span></div>
+    </header>
+    <main class="view" id="view"></main>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" data-a="close"></div>
+<aside class="drawer" id="drawer" aria-live="polite"></aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+<div class="toasts" id="toasts"></div>
+
+<script>
+{
+const TC=3.76;
+const fm=(v,m)=>(m==='USD'?'US$ ':'S/ ')+Number(v).toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+const CLI=[
+ {id:'C01',n:'Inversiones Andinas SAC',ruc:'20601234511',ub:'Torre Camelias · Of. 702'},
+ {id:'C02',n:'Logística del Pacífico SA',ruc:'20509876542',ub:'Torre Camelias · Of. 401'},
+ {id:'C03',n:'Corporación Minera Sur SAC',ruc:'20512345678',ub:'Torre Camelias · Pisos 8 y 9'},
+ {id:'C04',n:'Grupo Textil Lima SAC',ruc:'20478912353',ub:'Torre Camelias · Of. 1101'},
+ {id:'C05',n:'Consultora Delta EIRL',ruc:'20554433224',ub:'Torre Camelias · Of. 305 y 306'},
+ {id:'C06',n:'Servicios Médicos Rosa SAC',ruc:'20600011225',ub:'Torre Camelias · Local 2'},
+ {id:'C07',n:'Banco Digital Norte SA',ruc:'20611122236',ub:'Torre Camelias · Pisos 3 y 4'},
+ {id:'C08',n:'Estudio Paredes & Asociados SCRL',ruc:'20488877747',ub:'Torre Camelias · Of. 902'}
+];
+const INV=[
+ {n:'F001-1042',c:'C01',mon:'PEN',imp:18880,saldo:18880,emi:'01/11',ven:'15/11',con:'Arrendamiento noviembre'},
+ {n:'F001-1047',c:'C02',mon:'PEN',imp:4720,saldo:4720,emi:'03/11',ven:'18/11',con:'Servicio de mantenimiento',det:true},
+ {n:'F001-1051',c:'C03',mon:'USD',imp:12500,saldo:12500,emi:'05/11',ven:'20/11',con:'Arrendamiento noviembre'},
+ {n:'F001-1049',c:'C04',mon:'PEN',imp:23600,saldo:23600,emi:'04/11',ven:'19/11',con:'Arrendamiento noviembre'},
+ {n:'F001-1044',c:'C05',mon:'PEN',imp:9440,saldo:9440,emi:'02/11',ven:'17/11',con:'Arrendamiento Of. 305'},
+ {n:'F001-1053',c:'C05',mon:'PEN',imp:9440,saldo:9440,emi:'06/11',ven:'21/11',con:'Arrendamiento Of. 306'},
+ {n:'F001-1050',c:'C06',mon:'PEN',imp:7080,saldo:7080,emi:'05/11',ven:'20/11',con:'Arrendamiento noviembre'},
+ {n:'F001-1055',c:'C07',mon:'USD',imp:21300,saldo:21300,emi:'07/11',ven:'22/11',con:'Arrendamiento noviembre'},
+ {n:'F001-1056',c:'C08',mon:'PEN',imp:5900,saldo:5900,emi:'07/11',ven:'22/11',con:'Arrendamiento noviembre'},
+ {n:'F001-1057',c:'C01',mon:'PEN',imp:1180,saldo:0,emi:'01/11',ven:'15/11',con:'Estacionamientos'},
+ {n:'F001-1058',c:'C07',mon:'USD',imp:3540,saldo:3540,emi:'08/11',ven:'23/11',con:'Estacionamientos'},
+ {n:'F001-1059',c:'C02',mon:'PEN',imp:2360,saldo:2360,emi:'08/11',ven:'23/11',con:'Refacturación energía'}
+];
+const ACC={'BCP-PEN':'BCP · Cta. Cte. S/ 193-2214567-0-81','BCP-USD':'BCP · Cta. Cte. US$ 193-2214568-1-92','BN-PEN':'Banco de la Nación · Cta. Cte. S/ 00-068-112233','BN-DET':'Banco de la Nación · Detracciones 00-068-445566'};
+let MOV=[
+ {id:'M01',f:'23/11',acc:'BCP-PEN',ord:'INVERSIONES ANDINAS SAC',ruc:'20601234511',sim:1,op:'00481111',m:1180,mon:'PEN'},
+ {id:'M02',f:'23/11',acc:'BCP-PEN',ord:'INVERSIONES ANDINAS SAC',ruc:'20601234511',sim:1,op:'00481923',m:18880,mon:'PEN'},
+ {id:'M03',f:'24/11',acc:'BCP-PEN',ord:'LOGISTICA DEL PACIFICO SA',ruc:'20509876542',sim:.99,op:'00482210',m:4248,mon:'PEN'},
+ {id:'M04',f:'24/11',acc:'BN-DET',ord:'DETRACCION 20509876542',ruc:'20509876542',sim:1,op:'BN-77120',m:472,mon:'PEN'},
+ {id:'M05',f:'24/11',acc:'BCP-USD',ord:'',ruc:null,sim:0,op:'00482377',m:12500,mon:'USD',reply:{ruc:'20512345678',name:'CORPORACION MINERA SUR SAC'}},
+ {id:'M06',f:'25/11',acc:'BCP-PEN',ord:'GRUPO TEXTIL LIMA SAC',ruc:'20478912353',sim:1,op:'00483004',m:25000,mon:'PEN'},
+ {id:'M07',f:'26/11',acc:'BCP-PEN',ord:'CONSULTORA DELTA EIRL',ruc:'20554433224',sim:1,op:'00483590',m:9440,mon:'PEN'},
+ {id:'M08',f:'26/11',acc:'BCP-USD',ord:'BCO DIGITAL NORTE',ruc:'20611122236',sim:.97,op:'00483612',m:21300,mon:'USD'},
+ {id:'M09',f:'27/11',acc:'BN-PEN',ord:'SERV MED ROSA',ruc:'20600011225',sim:.95,op:'BN-77981',m:6000,mon:'PEN'},
+ {id:'M10',f:'27/11',acc:'BCP-PEN',ord:'PAREDES Y ASOC',ruc:'20488877747',sim:.94,op:'00484020',m:5900,mon:'PEN'}
+];
+const NEWMOV=[
+ {id:'M11',f:'27/11',acc:'BCP-USD',ord:'BANCO DIGITAL NORTE S.A.',ruc:'20611122236',sim:.98,op:'00484101',m:3540,mon:'USD'},
+ {id:'M12',f:'27/11',acc:'BCP-PEN',ord:'LOGISTICA DEL PACIFICO',ruc:'20509876542',sim:.97,op:'00484155',m:2360,mon:'PEN'},
+ {id:'M13',f:'27/11',acc:'BCP-PEN',ord:'',ruc:null,sim:0,op:'00484190',m:3000,mon:'PEN',reply:{ruc:'20512345678',name:'CORPORACION MINERA SUR SAC'}}
+];
+const FILES=[
+ {f:'Extracto_BCP_PEN_23-27nov.xlsx',acc:'BCP-PEN',n:5,t:'27/11 08:01',st:'Procesado'},
+ {f:'Extracto_BCP_USD_23-27nov.xlsx',acc:'BCP-USD',n:2,t:'27/11 08:01',st:'Procesado'},
+ {f:'Movimientos_BN_23-27nov.xls',acc:'BN-PEN',n:1,t:'27/11 08:02',st:'Procesado'},
+ {f:'Detracciones_BN_nov.csv',acc:'BN-DET',n:1,t:'27/11 08:02',st:'Procesado'}
+];
+const RULES=[
+ {k:'exacto',n:'Pago exacto por RUC e importe',d:'Si el RUC y el importe coinciden con una sola partida abierta, se propone la compensación total.',on:true},
+ {k:'tol',n:'Tolerancia por redondeo',d:'Diferencias de hasta S/ 1.00 se compensan y se registran como diferencia por redondeo.',on:true},
+ {k:'det',n:'Detracción del 10%',d:'Si el abono es el 90% de una factura sujeta a detracción, se busca el 10% en la cuenta de detracciones del Banco de la Nación.',on:true},
+ {k:'exc',n:'Excedente como anticipo',d:'Si el cliente paga más que su factura, se compensa la factura y el excedente queda como anticipo.',on:true},
+ {k:'par',n:'Pago parcial',d:'Si el cliente paga menos, se compensa parcialmente y el saldo queda abierto con seguimiento de cobranza.',on:true},
+ {k:'usd',n:'Validación de moneda',d:'El abono en una cuenta en dólares solo se cruza con facturas en dólares. Se registra el tipo de cambio SBS del día.',on:true},
+ {k:'amb',n:'Nunca decidir en caso de ambigüedad',d:'Si hay más de una partida posible, el caso pasa a excepciones para que una persona elija.',on:true,lock:true},
+ {k:'apr',n:'Aprobación humana obligatoria',d:'Ninguna compensación se envía a SAP sin la aprobación de un usuario autorizado.',on:true,lock:true},
+ {k:'lote',n:'Aprobación en lote',d:'Permite aprobar de una vez las propuestas con confianza igual o mayor a 95%.',on:true},
+ {k:'dup',n:'Bloqueo de duplicados',d:'Un número de operación bancaria solo puede importarse y compensarse una vez.',on:true,lock:true}
+];
+const st={view:'dash',sel:null,flt:'todos',q:'',acc:'todos',mode:'piloto',thr:null,imports:0,clock:8*60+3,docn:2300};
+const LOG=[],THR=[],QUEUE=[];
+const now=()=>{st.clock+=2;const h=Math.floor(st.clock/60),m=st.clock%60;return '27/11 '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')};
+const audit=(u,x,tipo)=>LOG.unshift({t:now(),u,x,tipo:tipo||'Sistema'});
+const toast=x=>{const d=document.createElement('div');d.className='toast';d.textContent=x;$('toasts').appendChild(d);setTimeout(()=>d.remove(),3800)};
+const cli=id=>CLI.find(c=>c.id===id);
+const cliR=r=>CLI.find(c=>c.ruc===r);
+const inv=n=>INV.find(i=>i.n===n);
+const mv=id=>MOV.find(m=>m.id===id);
+
+/* Motor de reglas */
+function engine(m){
+  m.prop=null;m.cands=null;m.link=null;
+  if(m.acc==='BN-DET'){m.st='vinculado';m.tipo='Depósito de detracción';return}
+  if(!m.ruc){m.st='sin';m.tipo='Pago sin ordenante';m.conf=0;return}
+  const c=cliR(m.ruc);m.cli=c.id;
+  const open=INV.filter(i=>i.c===c.id&&i.mon===m.mon&&i.saldo>0);
+  const exact=open.filter(i=>Math.abs(i.saldo-m.m)<=1);
+  const base=Math.round(m.sim*98);
+  if(exact.length===1){m.st='propuesta';m.tipo='Pago exacto';m.conf=base;m.prop={items:[{n:exact[0].n,v:exact[0].saldo}],ant:0,sal:0,nota:'RUC, importe y moneda coinciden con una sola partida abierta.'};return}
+  if(exact.length>1){m.st='excepcion';m.tipo='Coincidencia ambigua';m.conf=50;m.cands=exact.map(i=>i.n);m.motivo='Hay '+exact.length+' facturas abiertas por el mismo importe. El sistema no decide: elige la persona responsable.';return}
+  const det=open.find(i=>i.det&&Math.abs(i.saldo*0.9-m.m)<0.01);
+  if(det){const d=MOV.find(x=>x.acc==='BN-DET'&&x.ruc===m.ruc&&Math.abs(x.m-det.saldo*0.1)<0.01&&x.st!=='aprobado');
+    if(d){m.st='propuesta';m.tipo='Pago con detracción';m.conf=base-3;m.link=d.id;d.linkTo=m.id;m.prop={items:[{n:det.n,v:det.saldo}],ant:0,sal:0,nota:'Se recibió el 90% en BCP. El 10% ('+fm(d.m,'PEN')+') se verificó en la cuenta de detracciones del Banco de la Nación, operación '+d.op+'.'};return}}
+  if(open.length===1){const i=open[0];
+    if(m.m>i.saldo){m.st='propuesta';m.tipo='Pago superior';m.conf=base-5;m.prop={items:[{n:i.n,v:i.saldo}],ant:m.m-i.saldo,sal:0,nota:'El cliente pagó '+fm(m.m-i.saldo,m.mon)+' más que la factura. El excedente se registra como anticipo.'};return}
+    m.st='propuesta';m.tipo='Pago inferior';m.conf=base-6;m.prop={items:[{n:i.n,v:m.m}],ant:0,sal:i.saldo-m.m,nota:'El cliente pagó '+fm(i.saldo-m.m,m.mon)+' menos. Compensación parcial; el saldo queda abierto con seguimiento.'};return}
+  m.st='excepcion';m.tipo='Sin factura abierta';m.conf=0;m.motivo=open.length?'El cliente tiene varias facturas abiertas y el importe no coincide con ninguna.':'El cliente no tiene facturas abiertas en '+(m.mon==='USD'?'dólares':'soles')+' por este importe.';
+}
+
+const LBL={propuesta:['Por aprobar','t-li'],sin:['Sin ordenante','t-bad'],consultando:['Consultando banco','t-wa pulse'],excepcion:['Excepción','t-bad'],aprobado:['Compensado','t-ok'],vinculado:['Vinculado','t-gr'],cola:['En cola SAP','t-in']};
+const tag=s=>`<span class="tag ${LBL[s][1]}">${LBL[s][0]}</span>`;
+const confB=c=>c?`<div class="conf"><span><i style="width:${c}%;background:${c>=95?'var(--ok)':c>=85?'#7aa62f':'#e0a31c'}"></i></span>${c}%</div>`:'<span class="mut">—</span>';
+
+/* Init */
+function initData(){
+  MOV.forEach(engine);
+  const m1=mv('M01');m1.st='aprobado';m1.tipo='Pago exacto';m1.conf=98;m1.prop={items:[{n:'F001-1057',v:1180}],ant:0,sal:0,nota:'RUC, importe y moneda coinciden con una sola partida abierta.'};m1.doc='1400002291';m1.by='Lucía Ramos';m1.cli='C01';
+  QUEUE.push({doc:'1400002291',mov:'M01',desc:'Compensación F001-1057 · '+fm(1180,'PEN'),t:'26/11 17:40',st:'Contabilizado'});
+  LOG.push({t:'27/11 08:03',u:'Motor de reglas',x:'Se generaron '+MOV.filter(m=>m.st==='propuesta').length+' propuestas y '+MOV.filter(m=>m.st==='excepcion').length+' excepción.',tipo:'Sistema'});
+  LOG.push({t:'27/11 08:02',u:'Integración SAP',x:'Lectura de 41 partidas abiertas de clientes (FBL5N, sociedad CC01).',tipo:'SAP'});
+  LOG.push({t:'27/11 08:02',u:'Integración bancaria',x:'Importados 9 movimientos de 4 archivos (BCP soles, BCP dólares, BN, detracciones).',tipo:'Banco'});
+  LOG.push({t:'26/11 17:40',u:'Lucía Ramos',x:'Aprobó compensación F001-1057 por S/ 1,180.00. Documento SAP 1400002291.',tipo:'Aprobación'});
+}
+
+/* Acciones */
+function approve(m,silent){
+  if(m.st!=='propuesta')return;
+  m.prop.items.forEach(it=>{inv(it.n).saldo=Math.round((inv(it.n).saldo-it.v)*100)/100});
+  st.docn++;m.doc='14000'+st.docn;m.by='Lucía Ramos';
+  const desc=m.prop.items.map(i=>i.n).join(', ')+' · '+fm(m.prop.items.reduce((a,i)=>a+i.v,0),m.mon)+(m.prop.ant?' + anticipo '+fm(m.prop.ant,m.mon):'');
+  if(st.mode==='piloto'){m.st='cola';QUEUE.unshift({doc:'—',mov:m.id,desc,t:now(),st:'En cola (piloto)'});audit('Lucía Ramos','Aprobó '+desc+' (operación '+m.op+'). Queda en cola: modo piloto en paralelo.','Aprobación')}
+  else{m.st='aprobado';QUEUE.unshift({doc:m.doc,mov:m.id,desc,t:now(),st:'Contabilizado'});audit('Lucía Ramos','Aprobó '+desc+'. SAP generó el documento '+m.doc+'.','Aprobación')}
+  if(m.link){const d=mv(m.link);d.st=m.st;d.doc=m.doc}
+  if(!silent)toast(st.mode==='piloto'?'Aprobado. En cola para SAP (modo piloto).':'Compensado en SAP · doc. '+m.doc);
+}
+function revert(m){
+  m.prop.items.forEach(it=>{inv(it.n).saldo=Math.round((inv(it.n).saldo+it.v)*100)/100});
+  const q=QUEUE.find(q=>q.mov===m.id&&q.st!=='Revertido');if(q)q.st='Revertido';
+  audit('Lucía Ramos','Revirtió la compensación de la operación '+m.op+(m.st==='aprobado'?' (documento '+m.doc+')':'')+'. Vuelve a la bandeja.','Reversión');
+  m.st='propuesta';if(m.link){mv(m.link).st='vinculado'}
+  toast('Compensación revertida');
+}
+function consult(m){
+  m.st='consultando';const bank=m.acc.startsWith('BCP')?'BCP':'Banco de la Nación';
+  const th={id:'T'+(THR.length+1),mov:m.id,bank,subj:'Identificación de abono op. '+m.op,st:'Esperando respuesta',msgs:[{dir:'out',from:'cobranzas@capitalcenter.pe',to:(bank==='BCP'?'banca.empresas@bcp.com.pe':'atencion.empresas@bn.com.pe')+' (simulado)',t:now(),body:'Estimados:\n\nSolicitamos identificar al ordenante del abono recibido en nuestra cuenta '+ACC[m.acc]+'.\n\nFecha: '+m.f+'/2026\nOperación: '+m.op+'\nImporte: '+fm(m.m,m.mon)+'\n\nAgradeceremos indicar razón social y RUC.\n\nCapital Center · Cobranzas'}]};
+  THR.unshift(th);st.thr=th.id;
+  audit('Agente de correo','Envió consulta a '+bank+' por la operación '+m.op+' ('+fm(m.m,m.mon)+').','Correo');
+  toast('Consulta enviada a '+bank);
+  setTimeout(()=>{
+    const r=m.reply;th.msgs.push({dir:'in',from:(bank==='BCP'?'banca.empresas@bcp.com.pe':'atencion.empresas@bn.com.pe')+' (simulado)',to:'cobranzas@capitalcenter.pe',t:now(),body:'Estimados, buen día.\n\nEn atención a su consulta, el abono por '+fm(m.m,m.mon)+' del '+m.f+'/2026 (op. '+m.op+') fue realizado por '+r.name+', RUC '+r.ruc+'.\n\nSaludos cordiales,\nBanca Empresas'});
+    th.st='Respondido';th.ext={name:r.name,ruc:r.ruc};
+    m.ord=r.name;m.ruc=r.ruc;m.sim=.98;m.viaMail=th.id;engine(m);
+    audit('IA · lectura de correo','Leyó la respuesta de '+bank+': ordenante '+r.name+', RUC '+r.ruc+'.','IA');
+    audit('Motor de reglas','Operación '+m.op+': '+(m.st==='propuesta'?'propuesta generada ('+m.tipo.toLowerCase()+').':'pasa a excepciones ('+m.tipo.toLowerCase()+').'),'Sistema');
+    toast('Respuesta del banco recibida: '+r.name);render();
+  },2600);
+}
+function pick(m,n){
+  const i=inv(n);m.st='propuesta';m.tipo='Asignado manualmente';m.conf=100;m.prop={items:[{n,v:i.saldo}],ant:0,sal:0,nota:'Asignado por Lucía Ramos entre '+m.cands.length+' partidas posibles.'};m.cands=null;
+  audit('Lucía Ramos','Asignó la operación '+m.op+' a la factura '+n+'.','Excepción');toast('Asignado a '+n);
+}
+function asAdvance(m){
+  m.st='propuesta';m.tipo='Anticipo de cliente';m.conf=100;m.prop={items:[],ant:m.m,sal:0,nota:'Sin factura abierta. Se registra el importe completo como anticipo del cliente '+cli(m.cli).n+'.'};
+  audit('Lucía Ramos','Clasificó la operación '+m.op+' como anticipo de cliente.','Excepción');toast('Clasificado como anticipo');
+}
+function toExc(m){m.st='excepcion';m.motivo='Marcado manualmente para revisión.';m.cands=m.prop&&m.prop.items.length?null:null;audit('Lucía Ramos','Envió la operación '+m.op+' a excepciones.','Excepción')}
+
+/* Vistas */
+const IC={
+ dash:'<path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/>',
+ bandeja:'<path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/>',
+ extractos:'<path d="M4 21V9l8-6 8 6v12M9 21v-6h6v6M3 21h18"/>',
+ correo:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+ excepciones:'<path d="M12 3 2 20h20zM12 10v4M12 17h.01"/>',
+ partidas:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>',
+ reglas:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+ sap:'<path d="M8 7h8M8 12h8M8 17h5"/><rect x="4" y="3" width="16" height="18" rx="2"/>',
+ audit:'<path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/>',
+ roi:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h4"/>'
+};
+const NAV=[['Operación'],['dash','Panel'],['bandeja','Bandeja de ingresos'],['excepciones','Excepciones'],['correo','Consultas al banco'],['Datos'],['extractos','Extractos bancarios'],['partidas','Partidas abiertas SAP'],['Control'],['reglas','Reglas de conciliación'],['sap','Integración SAP'],['audit','Auditoría'],['roi','Calculadora ROI']];
+const TITLES={dash:'Panel',bandeja:'Bandeja de ingresos',excepciones:'Excepciones',correo:'Consultas al banco',extractos:'Extractos bancarios',partidas:'Partidas abiertas SAP',reglas:'Reglas de conciliación',sap:'Integración SAP',audit:'Auditoría',roi:'Calculadora ROI'};
+const ico=k=>`<svg class="ic" viewBox="0 0 24 24">${IC[k]}</svg>`;
+const cnt=s=>MOV.filter(m=>m.st===s).length;
+
+function navR(){
+  const c={bandeja:cnt('propuesta'),excepciones:cnt('excepcion')+cnt('sin'),correo:THR.filter(t=>t.st==='Esperando respuesta').length};
+  $('nav').innerHTML=NAV.map(n=>n.length===1?`<div class="sec">${n[0]}</div>`:`<button data-a="nav" data-v="${n[0]}" class="${st.view===n[0]?'on':''}">${ico(n[0])}<span>${n[1]}</span>${c[n[0]]?`<span class="cnt ${n[0]==='bandeja'?'n':''}">${c[n[0]]}</span>`:''}</button>`).join('');
+  $('crumb').textContent=TITLES[st.view];
+  const b=cnt('excepcion')+cnt('sin');$('bellc').textContent=b||'';$('bellc').style.display=b?'':'none';
+  $('sapPill').className='pill hide'+(st.mode==='piloto'?' pw':'');$('sapPill').innerHTML='<i></i>SAP S/4HANA · QAS · '+(st.mode==='piloto'?'modo piloto':'escritura');
+}
+
+const pen=m=>m.mon==='USD'?m.m*TC:m.m;
+const vis=()=>MOV.filter(m=>m.st!=='vinculado');
+function V_dash(){
+  const all=vis(),tot=all.reduce((a,m)=>a+pen(m),0),done=all.filter(m=>m.st==='aprobado'||m.st==='cola'),doneV=done.reduce((a,m)=>a+pen(m),0);
+  const need=all.filter(m=>['sin','excepcion','consultando'].includes(m.st));
+  const days=['23/11','24/11','25/11','26/11','27/11'];
+  const dv=days.map(d=>{const a=all.filter(m=>m.f===d);return{d,c:a.filter(m=>m.st==='aprobado'||m.st==='cola').reduce((s,m)=>s+pen(m),0),p:a.filter(m=>m.st==='propuesta').reduce((s,m)=>s+pen(m),0),x:a.filter(m=>['sin','excepcion','consultando'].includes(m.st)).reduce((s,m)=>s+pen(m),0)}});
+  const mx=Math.max(...dv.map(d=>d.c+d.p+d.x),1);
+  const groups=[['Compensados',done.length,'#00463c'],['Por aprobar',cnt('propuesta'),'#a9d46b'],['Consultando banco',cnt('consultando'),'#e0a31c'],['Requieren atención',cnt('sin')+cnt('excepcion'),'#ff6f59']];
+  const N=all.length;let acc=0;const R=52,CIRC=2*Math.PI*R;
+  const arcs=groups.map(g=>{const len=g[1]/N*CIRC;const s=`<circle r="${R}" cx="75" cy="75" fill="none" stroke="${g[2]}" stroke-width="20" stroke-dasharray="${len} ${CIRC-len}" stroke-dashoffset="${-acc}" transform="rotate(-90 75 75)"/>`;acc+=len;return s}).join('');
+  const open=INV.filter(i=>i.saldo>0),openV=open.reduce((a,i)=>a+(i.mon==='USD'?i.saldo*TC:i.saldo),0);
+  const pct=Math.round(done.length/N*100);
+  const tasks=[...all.filter(m=>m.st==='sin').map(m=>['t-bad','Abono sin ordenante',fm(m.m,m.mon)+' · '+m.op,m.id,'Consultar']),...all.filter(m=>m.st==='excepcion').map(m=>['t-bad',m.tipo,(m.ord||'—')+' · '+fm(m.m,m.mon),m.id,'Resolver']),...all.filter(m=>m.st==='propuesta'&&m.conf<95).map(m=>['t-wa','Revisar propuesta',m.ord+' · '+fm(m.m,m.mon),m.id,'Revisar'])];
+  return `<div class="vh"><div><h1>Ingresos de la semana</h1><p>${done.length} de ${N} abonos ya están compensados. ${need.length?need.length+(need.length===1?' necesita':' necesitan')+' tu atención y '+cnt('propuesta')+(cnt('propuesta')===1?' espera':' esperan')+' aprobación.':'No hay casos pendientes de atención.'}</p></div>
+  <div class="acts"><button data-a="import">Importar extracto</button><button class="bp" data-a="nav" data-v="bandeja">Ir a la bandeja</button></div></div>
+  <div class="grid g4">
+   <div class="card kpi hl"><div class="l">Ingresos identificados</div><div class="n">${fm(Math.round(tot),'PEN')}</div><div class="d">${N} abonos · equivalente en soles</div></div>
+   <div class="card kpi"><div class="l">Conciliado</div><div class="n">${pct}%</div><div class="meter"><i style="width:${pct}%"></i></div><div class="d mut" style="margin-top:6px">${fm(Math.round(doneV),'PEN')} compensados</div></div>
+   <div class="card kpi"><div class="l">Requieren atención</div><div class="n ${need.length?'dn':''}">${need.length}</div><div class="d mut">Sin ordenante o excepciones</div></div>
+   <div class="card kpi"><div class="l">Cuentas por cobrar abiertas</div><div class="n">${fm(Math.round(openV),'PEN')}</div><div class="d mut">${open.length} partidas en SAP</div></div>
+  </div>
+  <div class="grid g21" style="margin-top:16px">
+   <div class="card"><h3>Ingresos por día <small>miles de S/, equivalente · TC ${TC} (ficticio)</small></h3>
+    <div class="bars">${dv.map(d=>{const t=d.c+d.p+d.x;return `<div class="bcol"><div class="v">${(t/1000).toFixed(1)}</div><div class="bstack" style="height:${t/mx*80}%">${d.c?`<i style="height:${d.c/t*100}%;background:#00463c"></i>`:''}${d.p?`<i style="height:${d.p/t*100}%;background:#a9d46b"></i>`:''}${d.x?`<i style="height:${d.x/t*100}%;background:#ff6f59"></i>`:''}</div><div class="x">${d.d}</div></div>`}).join('')}</div>
+    <div class="legend"><span><i style="background:#00463c"></i>Compensado</span><span><i style="background:#a9d46b"></i>Por aprobar</span><span><i style="background:#ff6f59"></i>Pendiente de identificar</span></div></div>
+   <div class="card"><h3>Estado de conciliación</h3><div class="donut"><svg viewBox="0 0 150 150"><circle r="${R}" cx="75" cy="75" fill="none" stroke="#eef2f0" stroke-width="20"/>${arcs}<text x="75" y="72" text-anchor="middle" font-family="Inter Tight, Inter, sans-serif" font-weight="700" font-size="26" fill="#10201c">${N}</text><text x="75" y="92" text-anchor="middle" font-size="11" fill="#61716c">abonos</text></svg>
+    <div class="dl">${groups.map(g=>`<div><i style="width:10px;height:10px;border-radius:3px;background:${g[2]}"></i>${g[0]}<b>${g[1]}</b></div>`).join('')}</div></div></div>
+  </div>
+  <div class="grid g21" style="margin-top:16px">
+   <div class="card"><h3>Tareas pendientes <small>${tasks.length} casos</small></h3>${tasks.length?`<ul class="tasks">${tasks.map(t=>`<li><span class="tag ${t[0]}">${esc(t[1])}</span><span>${esc(t[2])}</span><button class="bs" data-a="open" data-id="${t[3]}">${t[4]}</button></li>`).join('')}</ul>`:'<div class="empty">Todo al día.</div>'}</div>
+   <div class="card"><h3>Cuentas bancarias</h3>${Object.entries(ACC).map(([k,v])=>{const a=MOV.filter(m=>m.acc===k);return `<div class="bank"><span>${esc(v)}<br><span class="mut">${a.length} abonos esta semana</span></span><b class="mono">${fm(a.reduce((s,m)=>s+m.m,0),k==='BCP-USD'?'USD':'PEN')}</b></div>`}).join('')}</div>
+  </div>`;
+}
+
+function rowsFor(list){
+  return list.length?list.map(m=>`<tr class="ck ${st.sel===m.id?'sel':''}" data-a="open" data-id="${m.id}" tabindex="0"><td class="mono">${m.f}</td><td>${m.acc.replace('-',' ')}<div class="mut mono">${m.op}</div></td><td>${m.ord?esc(m.ord):'<span class="mut">— sin identificar —</span>'}<div class="mut">${m.cli?esc(cli(m.cli).n):''}</div></td><td>${esc(m.tipo)}</td><td class="num">${fm(m.m,m.mon)}</td><td>${confB(m.conf)}</td><td>${tag(m.st)}</td></tr>`).join(''):`<tr><td colspan="7" class="empty">No hay movimientos con estos filtros.</td></tr>`;
+}
+function V_bandeja(){
+  const F=[['todos','Todos'],['propuesta','Por aprobar'],['atn','Requieren atención'],['ok','Compensados']];
+  const q=st.q.toLowerCase();
+  const list=vis().filter(m=>(st.flt==='todos'||(st.flt==='atn'?['sin','excepcion','consultando'].includes(m.st):st.flt==='ok'?['aprobado','cola'].includes(m.st):m.st===st.flt))&&(st.acc==='todos'||m.acc===st.acc)&&(!q||(m.ord+' '+m.op+' '+(m.cli?cli(m.cli).n:'')+' '+m.m).toLowerCase().includes(q)));
+  const hi=MOV.filter(m=>m.st==='propuesta'&&m.conf>=95).length,lote=RULES.find(r=>r.k==='lote').on;
+  return `<div class="vh"><div><h1>Bandeja de ingresos</h1><p>Cada abono de los bancos con su propuesta de compensación. Abre un movimiento para ver el detalle y aprobarlo.</p></div>
+  <div class="acts"><button data-a="import">Importar extracto</button><button class="bp" data-a="bulk" ${hi&&lote?'':'disabled'}>Aprobar ${hi} con confianza ≥ 95%</button></div></div>
+  <div class="toolbar"><div class="seg">${F.map(f=>`<button data-a="flt" data-v="${f[0]}" class="${st.flt===f[0]?'on':''}">${f[1]}</button>`).join('')}</div>
+  <select id="accSel" aria-label="Cuenta"><option value="todos">Todas las cuentas</option>${Object.keys(ACC).filter(k=>k!=='BN-DET').map(k=>`<option value="${k}" ${st.acc===k?'selected':''}>${k.replace('-',' ')}</option>`).join('')}</select>
+  <input id="q" type="search" placeholder="Buscar cliente, operación o importe" value="${esc(st.q)}" style="flex:1;max-width:340px"></div>
+  <div class="tw"><table><thead><tr><th>Fecha</th><th>Cuenta</th><th>Ordenante / cliente</th><th>Caso</th><th class="num">Importe</th><th>Confianza</th><th>Estado</th></tr></thead><tbody>${rowsFor(list)}</tbody></table></div>
+  <p class="mut">Los depósitos de detracción del Banco de la Nación se muestran vinculados a su pago principal.</p>`;
+}
+function V_excepciones(){
+  const list=vis().filter(m=>['sin','excepcion','consultando'].includes(m.st));
+  return `<div class="vh"><div><h1>Excepciones</h1><p>Casos que el sistema no resuelve solo. Aquí es donde se necesita criterio humano.</p></div></div>
+  ${list.length?`<div class="grid g3">${list.map(m=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:8px">${tag(m.st)}<span class="mut mono">${m.f} · ${m.op}</span></div><h3 style="margin-bottom:4px">${fm(m.m,m.mon)}</h3><div>${m.ord?esc(m.ord):'<span class="mut">Ordenante desconocido</span>'}</div><p class="mut" style="margin:8px 0 12px">${esc(m.st==='sin'?'El banco no informó quién hizo la transferencia.':m.st==='consultando'?'Esperando la respuesta del banco.':m.motivo)}</p><button class="${m.st==='sin'?'bc':'bp'} bs" data-a="open" data-id="${m.id}">${m.st==='sin'?'Consultar al banco':m.st==='consultando'?'Ver consulta':'Resolver'}</button></div>`).join('')}</div>`:'<div class="card empty">No hay excepciones abiertas.</div>'}`;
+}
+function V_correo(){
+  const t=THR.find(x=>x.id===st.thr)||THR[0];
+  return `<div class="vh"><div><h1>Consultas al banco</h1><p>El agente de correo pide al banco el ordenante de los abonos sin identificar y lee las respuestas con IA.</p></div></div>
+  ${THR.length?`<div class="mailg"><div class="thr">${THR.map(x=>`<button data-a="thr" data-id="${x.id}" class="${t&&t.id===x.id?'on':''}"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:13.5px">${esc(x.bank)}</b><span class="tag ${x.st==='Respondido'?'t-ok':'t-wa'}">${x.st}</span></div><div style="font-size:13px">${esc(x.subj)}</div><div class="mut">${x.msgs.length} mensaje${x.msgs.length>1?'s':''}</div></button>`).join('')}</div>
+  <div>${t.msgs.map(g=>`<div class="msg ${g.dir}"><div class="mh2"><span><b>${g.dir==='out'?'Enviado':'Recibido'}</b> · ${esc(g.from)} → ${esc(g.to)}</span><span>${g.t}</span></div><div class="mail">${esc(g.body)}</div></div>`).join('')}
+  ${t.ext?`<div class="blk ai"><div class="h">Datos extraídos por IA</div>Razón social: <mark>${esc(t.ext.name)}</mark> · RUC: <mark>${t.ext.ruc}</mark><div class="mut" style="margin-top:6px">El motor de reglas usó estos datos para buscar la factura en SAP.</div><div style="margin-top:10px"><button class="bs" data-a="open" data-id="${t.mov}">Ver movimiento</button></div></div>`:'<div class="blk a"><div class="h">Esperando respuesta del banco</div><span class="mut">En la operación real suele tardar 1 a 2 días. En la demo llega en segundos.</span></div>'}</div></div>`:
+  `<div class="card empty">Todavía no hay consultas. Los abonos sin ordenante aparecen en <b>Excepciones</b>; desde ahí puedes consultar al banco con un clic.<div style="margin-top:12px"><button class="bp" data-a="nav" data-v="excepciones">Ir a excepciones</button></div></div>`}`;
+}
+function V_extractos(){
+  return `<div class="vh"><div><h1>Extractos bancarios</h1><p>Archivos importados de BCP y Banco de la Nación. El sistema normaliza formatos, valida y bloquea operaciones duplicadas.</p></div><div class="acts"><button class="bp" data-a="import">Importar extracto</button></div></div>
+  <div class="tw"><table><thead><tr><th>Archivo</th><th>Cuenta</th><th class="num">Movimientos</th><th>Importado</th><th>Estado</th></tr></thead><tbody>${FILES.map(f=>`<tr><td>${esc(f.f)}</td><td>${esc(ACC[f.acc])}</td><td class="num">${f.n}</td><td class="mono">${f.t}</td><td><span class="tag ${f.st==='Procesado'?'t-ok':'t-gr'}">${esc(f.st)}</span></td></tr>`).join('')}</tbody></table></div>
+  <div class="grid g3" style="margin-top:16px"><div class="card"><h3>Formatos soportados</h3><div class="mut">Excel BCP (Telecrédito), Excel / XLS Banco de la Nación, CSV de detracciones. A futuro: archivos de recaudación BCP.</div></div>
+  <div class="card"><h3>Validaciones</h3><div class="mut">Moneda de la cuenta, fechas, importes, saldos y números de operación únicos.</div></div>
+  <div class="card"><h3>Reemplaza el paso de Eureka</h3><div class="mut">Si Eureka solo convierte el Excel para SAP, este módulo lo cubre. Se confirma en el diagnóstico técnico.</div></div></div>`;
+}
+function V_partidas(){
+  return `<div class="vh"><div><h1>Partidas abiertas en SAP</h1><p>Lectura de cuentas por cobrar de clientes (equivalente a FBL5N). Se actualiza cada vez que se aprueba una compensación.</p></div></div>
+  <div class="tw"><table><thead><tr><th>Factura</th><th>Cliente</th><th>Concepto</th><th>Emisión</th><th>Vence</th><th class="num">Importe</th><th class="num">Saldo</th><th>Estado</th></tr></thead><tbody>${INV.map(i=>{const c=cli(i.c);const s=i.saldo===0?['Compensada','t-ok']:i.saldo<i.imp?['Parcial','t-wa']:['Abierta','t-in'];return `<tr><td class="mono"><b>${i.n}</b></td><td>${esc(c.n)}<div class="mut">RUC ${c.ruc}</div></td><td>${esc(i.con)}${i.det?' <span class="tag t-gr">Detracción</span>':''}</td><td class="mono">${i.emi}</td><td class="mono">${i.ven}</td><td class="num">${fm(i.imp,i.mon)}</td><td class="num"><b>${fm(i.saldo,i.mon)}</b></td><td><span class="tag ${s[1]}">${s[0]}</span></td></tr>`}).join('')}</tbody></table></div>`;
+}
+function V_reglas(){
+  return `<div class="vh"><div><h1>Reglas de conciliación</h1><p>Las reglas contables de Capital Center. La IA interpreta textos; estas reglas deciden qué se propone. Las reglas con candado no se pueden desactivar.</p></div></div>
+  <div class="card">${RULES.map((r,i)=>`<div class="rule"><button class="sw ${r.on?'on':''}" data-a="rule" data-i="${i}" ${r.lock?'disabled':''} aria-pressed="${r.on}" aria-label="${esc(r.n)}"></button><div><b>${esc(r.n)}</b>${r.lock?' <span class="tag t-gr">Obligatoria</span>':''}<div class="mut" style="font-size:13.5px">${esc(r.d)}</div></div></div>`).join('')}</div>`;
+}
+function V_sap(){
+  return `<div class="vh"><div><h1>Integración SAP</h1><p>SAP sigue siendo el sistema oficial. Esta plataforma lee las partidas abiertas y envía solo las compensaciones aprobadas.</p></div></div>
+  <div class="grid g3">
+   <div class="card"><h3>Conexión</h3><div class="kv" style="margin:0"><dt>Sistema</dt><dd>SAP S/4HANA (por confirmar)</dd><dt>Entorno</dt><dd>QAS · pruebas</dd><dt>Sociedad</dt><dd>CC01</dd><dt>Interfaz</dt><dd>API OData · usuario técnico</dd><dt>Estado</dt><dd><span class="tag t-ok">Conectado</span></dd></div></div>
+   <div class="card"><h3>Modo de operación</h3><div class="seg" style="margin-bottom:10px"><button data-a="mode" data-v="piloto" class="${st.mode==='piloto'?'on':''}">Piloto en paralelo</button><button data-a="mode" data-v="escritura" class="${st.mode==='escritura'?'on':''}">Escritura habilitada</button></div><div class="mut">${st.mode==='piloto'?'Las aprobaciones quedan en cola y se comparan con el proceso manual. Nada se escribe en SAP hasta pasar a escritura.':'Cada aprobación genera de inmediato el documento de compensación en SAP.'}</div></div>
+   <div class="card"><h3>Cola de envío <small>${QUEUE.filter(q=>q.st.startsWith('En cola')).length} pendientes</small></h3><div class="mut" style="margin-bottom:10px">Compensaciones aprobadas esperando ser contabilizadas.</div><button class="bp" data-a="sendq" ${QUEUE.some(q=>q.st.startsWith('En cola'))?'':'disabled'}>Enviar cola a SAP</button></div>
+  </div>
+  <h3 style="margin:22px 0 10px;font-size:16px">Documentos enviados</h3>
+  <div class="tw"><table><thead><tr><th>Documento SAP</th><th>Operación</th><th>Detalle</th><th>Fecha</th><th>Estado</th></tr></thead><tbody>${QUEUE.map(q=>`<tr><td class="mono"><b>${q.doc}</b></td><td class="mono">${mv(q.mov).op}</td><td>${esc(q.desc)}</td><td class="mono">${q.t}</td><td><span class="tag ${q.st==='Contabilizado'?'t-ok':q.st==='Revertido'?'t-gr':'t-in'}">${q.st}</span></td></tr>`).join('')}</tbody></table></div>`;
+}
+function V_audit(){
+  return `<div class="vh"><div><h1>Auditoría</h1><p>Registro de cada acción: quién la hizo, cuándo y con qué evidencia. No se puede editar ni borrar.</p></div></div>
+  <div class="tw"><table><thead><tr><th>Fecha y hora</th><th>Tipo</th><th>Usuario / proceso</th><th>Detalle</th></tr></thead><tbody>${LOG.map(l=>`<tr><td class="mono">${l.t}</td><td><span class="tag ${l.tipo==='Aprobación'?'t-ok':l.tipo==='IA'?'t-li':l.tipo==='Reversión'||l.tipo==='Excepción'?'t-wa':'t-gr'}">${l.tipo}</span></td><td>${esc(l.u)}</td><td>${esc(l.x)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
+const ROI={hours:12,rate:45,red:60,errs:2,errc:600,inv:15000,mon:600};
+const ROIF=[['hours','Horas semanales de conciliación',2,40,1,v=>v+' h'],['rate','Costo por hora (con cargas)',20,150,5,v=>fm(v,'PEN')],['red','Reducción del trabajo manual',30,90,5,v=>v+'%'],['errs','Errores de compensación al mes',0,10,1,v=>String(v)],['errc','Costo de reprocesar un error',100,3000,100,v=>fm(v,'PEN')],['inv','Inversión inicial',5000,60000,500,v=>fm(v,'PEN')],['mon','Soporte y operación mensual',0,3000,100,v=>fm(v,'PEN')]];
+function roiCalc(){const lab=ROI.hours*52*ROI.rate*ROI.red/100,err=ROI.errs*12*ROI.errc*.8,ben=lab+err,cost=ROI.mon*12,net=ben-cost,pb=net>0?ROI.inv/(net/12):Infinity;
+  return{'r-ben':fm(Math.round(ben),'PEN'),'r-net':fm(Math.round(net),'PEN'),'r-pb':isFinite(pb)?pb.toFixed(1)+' meses':'No se recupera','r-h':Math.round(ROI.hours*52*ROI.red/100)+' h','r-lab':fm(Math.round(lab),'PEN'),'r-err':fm(Math.round(err),'PEN'),'r-cost':'− '+fm(cost,'PEN'),'r-roi':Math.round((net*3-ROI.inv)/ROI.inv*100)+'%'}}
+function V_roi(){const r=roiCalc();
+  return `<div class="vh"><div><h1>Calculadora de retorno</h1><p>Escenarios de ahorro para Capital Center. No incluye IGV, licencias SAP ni costos bancarios. Son objetivos de diseño, no resultados garantizados: primero hay que medir el proceso actual.</p></div></div>
+  <div class="grid g21"><div class="grid" style="align-content:start">
+   <div class="grid g3"><div class="card kpi hl"><div class="l">Beneficio anual</div><div class="n" id="r-ben">${r['r-ben']}</div><div class="d">horas + errores evitados</div></div>
+   <div class="card kpi"><div class="l">Beneficio neto anual</div><div class="n" id="r-net">${r['r-net']}</div><div class="d mut">descontando operación</div></div>
+   <div class="card kpi"><div class="l">Recuperación</div><div class="n" id="r-pb">${r['r-pb']}</div><div class="d mut">de la inversión inicial</div></div></div>
+   <div class="card"><h3>Desglose</h3>${[['Horas liberadas al año','r-h'],['Ahorro en horas de trabajo','r-lab'],['Errores evitados (80%)','r-err'],['Costo operativo anual','r-cost'],['ROI a 3 años','r-roi']].map(([l,k])=>`<div class="bank"><span>${l}</span><b class="mono" id="${k}">${r[k]}</b></div>`).join('')}</div>
+   <div class="blk a"><div class="h">A tener en cuenta</div><span class="mut">Si el volumen es bajo, el ahorro en horas por sí solo puede no justificar el proyecto. El argumento completo incluye continuidad operativa, menor riesgo contable e información oportuna para la gerencia.</span></div>
+  </div>
+  <div class="card"><h3>Supuestos</h3>${ROIF.map(([k,l,a,b,s,f])=>`<label style="display:block;margin-bottom:16px"><div style="display:flex;justify-content:space-between;gap:8px;font-size:13.5px"><span class="mut">${l}</span><b class="mono" id="rv-${k}">${f(ROI[k])}</b></div><input type="range" data-roi="${k}" min="${a}" max="${b}" step="${s}" value="${ROI[k]}" style="width:100%;accent-color:var(--g);padding:0;border:0;min-height:24px"></label>`).join('')}</div></div>`}
+const VIEWS={dash:V_dash,bandeja:V_bandeja,excepciones:V_excepciones,correo:V_correo,extractos:V_extractos,partidas:V_partidas,reglas:V_reglas,sap:V_sap,audit:V_audit,roi:V_roi};
+
+/* Drawer */
+function drawer(){
+  const d=$('drawer');if(!st.sel){d.classList.remove('on');$('scrim').classList.remove('on');return}
+  const m=mv(st.sel);const c=m.cli?cli(m.cli):null;
+  const S=['Importado','Identificado','Propuesta','Aprobado','SAP'];
+  const lv={sin:1,consultando:1,excepcion:2,propuesta:3,cola:4,aprobado:5}[m.st]||1;
+  const steps=S.map((s,i)=>`<div class="${i<lv?'d':i===lv&&['sin','excepcion','consultando'].includes(m.st)?'c':''}">${s}</div>`).join('');
+  let b=`<div class="steps">${steps}</div>
+  <dl class="kv"><dt>Cuenta</dt><dd>${esc(ACC[m.acc])}</dd><dt>Operación</dt><dd class="mono">${m.op} · ${m.f}/2026</dd><dt>Texto del banco</dt><dd>${m.ord?esc(m.ord):'<span class="mut">vacío</span>'}</dd>${c?`<dt>Cliente</dt><dd>${esc(c.n)}<br><span class="mut">RUC ${c.ruc} · ${esc(c.ub)}</span></dd>`:''}<dt>Caso</dt><dd>${esc(m.tipo)}</dd>${m.conf?`<dt>Confianza</dt><dd>${confB(m.conf)}</dd>`:''}</dl>`;
+  if(c&&m.sim<1&&!m.viaMail)b+=`<div class="blk ai"><div class="h">IA · reconocimiento de nombre</div>"${esc(m.ord)}" corresponde a <mark>${esc(c.n)}</mark> (similitud ${Math.round(m.sim*100)}%).</div>`;
+  if(m.viaMail){const t=THR.find(x=>x.id===m.viaMail);b+=`<div class="blk ai"><div class="h">IA · respuesta del banco<button class="bs" data-a="thr" data-id="${t.id}">Ver correo</button></div>Ordenante: <mark>${esc(t.ext.name)}</mark> · RUC <mark>${t.ext.ruc}</mark></div>`}
+  if(m.prop){b+=`<div class="blk g"><div class="h">Propuesta de compensación</div>${m.prop.items.map(it=>{const i=inv(it.n);return `<div style="display:flex;justify-content:space-between;gap:8px"><span><b>${it.n}</b> · ${esc(i.con)}</span><span class="mono">${fm(it.v,m.mon)}</span></div>`}).join('')}${m.prop.ant?`<div style="display:flex;justify-content:space-between;gap:8px"><span>Anticipo de cliente</span><span class="mono">${fm(m.prop.ant,m.mon)}</span></div>`:''}${m.prop.sal?`<div style="display:flex;justify-content:space-between;gap:8px" class="mut"><span>Saldo que queda abierto</span><span class="mono">${fm(m.prop.sal,m.mon)}</span></div>`:''}${m.link?`<div style="display:flex;justify-content:space-between;gap:8px" class="mut"><span>Incluye detracción BN ${mv(m.link).op}</span><span class="mono">${fm(mv(m.link).m,'PEN')}</span></div>`:''}<div class="mut" style="margin-top:8px">${esc(m.prop.nota)}</div></div>`}
+  if(m.st==='excepcion'){b+=`<div class="blk c"><div class="h">Por qué es una excepción</div>${esc(m.motivo)}</div>`;
+    if(m.cands)b+=m.cands.map(n=>{const i=inv(n);return `<div class="choice"><span><b>${n}</b> · ${esc(i.con)}<br><span class="mut">Vence ${i.ven} · ${fm(i.saldo,i.mon)}</span></span><button class="bp bs" data-a="pick" data-n="${n}">Aplicar</button></div>`}).join('')}
+  if(m.st==='sin')b+=`<div class="blk c"><div class="h">Falta identificar al ordenante</div>El banco no informó quién hizo la transferencia. El agente de correo puede pedir el dato y leer la respuesta.</div>`;
+  if(m.st==='consultando')b+=`<div class="blk a"><div class="h">Consulta enviada <span class="tag t-wa pulse">Esperando</span></div>El sistema leerá la respuesta del banco automáticamente.</div>`;
+  if(m.st==='aprobado'||m.st==='cola')b+=`<div class="blk g"><div class="h">${m.st==='aprobado'?'Contabilizado en SAP':'Aprobado · en cola SAP'}</div>${m.st==='aprobado'?'Documento <b class="mono">'+m.doc+'</b> · ':''}Aprobado por ${esc(m.by)}</div>`;
+  const hist=LOG.filter(l=>l.x.includes(m.op));
+  if(hist.length)b+=`<div class="h" style="font-weight:600;font-size:13px;margin:16px 0 6px">Historial</div>${hist.map(l=>`<div style="font-size:13px;padding:6px 0;border-bottom:1px solid var(--line)"><span class="mut mono">${l.t}</span> · ${esc(l.u)}<br>${esc(l.x)}</div>`).join('')}`;
+  let f='';
+  if(m.st==='propuesta')f=`<button class="bp" data-a="approve">Aprobar y enviar a SAP</button><button data-a="toexc">Enviar a excepciones</button>`;
+  if(m.st==='sin')f=`<button class="bc" data-a="consult">Consultar al banco</button>`;
+  if(m.st==='excepcion'&&!m.cands&&m.cli)f=`<button class="bp" data-a="adv">Registrar como anticipo</button>`;
+  if(m.st==='aprobado'||m.st==='cola')f=`<button data-a="revert">Revertir compensación</button>`;
+  d.innerHTML=`<div class="dh"><div><div class="mut">${esc(m.tipo)}</div><h2>${fm(m.m,m.mon)}</h2><div style="margin-top:6px">${tag(m.st)}</div></div><button class="x bs" data-a="close" aria-label="Cerrar">Cerrar</button></div><div class="db">${b}</div>${f?`<div class="df">${f}</div>`:''}`;
+  d.classList.add('on');$('scrim').classList.add('on');
+}
+
+/* Import modal */
+let importing=false;
+function importModal(){
+  const md=$('modal');
+  md.innerHTML=`<div class="mh"><h2 style="font-size:20px">Importar extracto bancario</h2><div class="mut">Simulación: se usará un archivo de ejemplo.</div></div>
+  <div class="mb" id="imb"><label class="opt"><input type="radio" name="bk" value="BCP" checked><span><b>BCP · Telecrédito</b><br><span class="mut">Extracto_BCP_27nov_tarde.xlsx · soles y dólares</span></span></label>
+  <label class="opt"><input type="radio" name="bk" value="BN"><span><b>Banco de la Nación</b><br><span class="mut">Movimientos_BN_27nov_tarde.xls</span></span></label></div>
+  <div class="mf"><button data-a="mclose">Cancelar</button><button class="bp" data-a="doimport">Importar y conciliar</button></div>`;
+  md.classList.add('on');$('scrim').classList.add('on');
+}
+function doImport(){
+  if(importing)return;importing=true;
+  const bk=(document.querySelector('input[name=bk]:checked')||{}).value||'BCP';
+  const S=['Leyendo archivo','Normalizando formato','Validando duplicados','Identificando clientes con IA','Aplicando reglas de conciliación'];
+  const fresh=bk==='BCP'&&st.imports===0;
+  let i=0;const tick=()=>{
+    $('imb').innerHTML=`<ul class="prog">${S.map((s,j)=>`<li class="${j<i?'d':j===i?'w':''}">${s}</li>`).join('')}</ul>`;
+    if(i<S.length){i++;setTimeout(tick,520);return}
+    let res;
+    if(fresh){NEWMOV.forEach(m=>{MOV.push(m);engine(m)});st.imports++;FILES.unshift({f:'Extracto_BCP_27nov_tarde.xlsx',acc:'BCP-PEN',n:3,t:now(),st:'Procesado'});
+      audit('Integración bancaria','Importados 3 movimientos nuevos de BCP. 0 duplicados.','Banco');audit('Motor de reglas','Nuevos: 2 propuestas y 1 abono sin ordenante.','Sistema');
+      res=`<b>3 movimientos nuevos.</b><br><span class="mut">2 con propuesta de compensación y 1 sin ordenante.</span>`}
+    else{const n=bk==='BCP'?3:1;FILES.unshift({f:bk==='BCP'?'Extracto_BCP_27nov_tarde.xlsx':'Movimientos_BN_27nov_tarde.xls',acc:bk==='BCP'?'BCP-PEN':'BN-PEN',n:0,t:now(),st:'Sin novedades'});
+      audit('Integración bancaria','Archivo '+bk+' leído: '+n+' movimiento(s) ya existían. Bloqueados como duplicados.','Banco');
+      res=`<b>0 movimientos nuevos.</b><br><span class="mut">${n} operación(es) ya estaban importadas y se bloquearon como duplicados. Así se evita compensar dos veces el mismo pago.</span>`}
+    $('imb').innerHTML+=`<div class="blk g" style="margin-top:12px">${res}</div>`;
+    document.querySelector('#modal .mf').innerHTML=`<button class="bp" data-a="mclose" data-go="bandeja">Ver bandeja</button>`;
+    importing=false;render(true);
+  };tick();
+}
+
+function render(keepModal){
+  navR();$('view').innerHTML=VIEWS[st.view]();drawer();
+  if(!keepModal&&!$('modal').classList.contains('on')&&!st.sel)$('scrim').classList.remove('on');
+}
+
+/* Events */
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-a]');if(!el)return;
+  const a=el.dataset.a;const m=st.sel?mv(st.sel):null;
+  if(a==='nav'){st.view=el.dataset.v;st.sel=null;render();window.scrollTo(0,0);return}
+  if(a==='open'){st.sel=el.dataset.id;render();return}
+  if(a==='close'){if($('modal').classList.contains('on')&&!importing){$('modal').classList.remove('on')}st.sel=null;render();return}
+  if(a==='flt'){st.flt=el.dataset.v;render();return}
+  if(a==='approve'){approve(m);render();return}
+  if(a==='consult'){consult(m);render();return}
+  if(a==='pick'){pick(m,el.dataset.n);render();return}
+  if(a==='adv'){asAdvance(m);render();return}
+  if(a==='toexc'){toExc(m);render();return}
+  if(a==='revert'){revert(m);render();return}
+  if(a==='thr'){st.thr=el.dataset.id;st.view='correo';st.sel=null;render();return}
+  if(a==='bulk'){const l=MOV.filter(x=>x.st==='propuesta'&&x.conf>=95);l.forEach(x=>approve(x,true));audit('Lucía Ramos','Aprobación en lote de '+l.length+' propuestas con confianza ≥ 95%.','Aprobación');toast(l.length+' compensaciones aprobadas');render();return}
+  if(a==='rule'){const r=RULES[+el.dataset.i];r.on=!r.on;audit('Lucía Ramos',(r.on?'Activó':'Desactivó')+' la regla "'+r.n+'".','Configuración');render();return}
+  if(a==='mode'){st.mode=el.dataset.v;audit('Lucía Ramos','Cambió el modo de integración SAP a '+(st.mode==='piloto'?'piloto en paralelo':'escritura habilitada')+'.','Configuración');render();return}
+  if(a==='sendq'){QUEUE.filter(q=>q.st.startsWith('En cola')).forEach(q=>{const x=mv(q.mov);q.doc=x.doc;q.st='Contabilizado';x.st='aprobado';if(x.link)mv(x.link).st='aprobado'});audit('Integración SAP','Cola enviada: documentos de compensación contabilizados en SAP.','SAP');toast('Cola enviada a SAP');render();return}
+  if(a==='import'){importModal();return}
+  if(a==='doimport'){doImport();return}
+  if(a==='mclose'){if(importing)return;$('modal').classList.remove('on');if(el.dataset.go){st.view=el.dataset.go;st.flt='todos'}render();return}
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if(!importing)$('modal').classList.remove('on');st.sel=null;render();return}
+  const r=e.target.closest&&e.target.closest('tr[data-a=open]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();st.sel=r.dataset.id;render()}
+});
+document.addEventListener('input',e=>{
+  if(e.target.dataset&&e.target.dataset.roi){const k=e.target.dataset.roi;ROI[k]=+e.target.value;$('rv-'+k).textContent=ROIF.find(f=>f[0]===k)[5](ROI[k]);const r=roiCalc();Object.entries(r).forEach(([id,v])=>{const el=$(id);if(el)el.textContent=v});return}
+  if(e.target.id==='q'){st.q=e.target.value;const p=e.target.selectionStart;render();const q=$('q');q.focus();q.setSelectionRange(p,p)}
+});
+document.addEventListener('change',e=>{if(e.target.id==='accSel'){st.acc=e.target.value;render()}});
+$('lform').addEventListener('submit',e=>{e.preventDefault();$('login').classList.add('off');audit('Lucía Ramos','Inició sesión.','Acceso');render();toast('Bienvenida, Lucía. Tienes '+(cnt('sin')+cnt('excepcion'))+' casos que requieren atención.')});
+
+initData();render();
+}
+</script>
+</body>
 </html>
