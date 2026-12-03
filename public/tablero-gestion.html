@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tablero de gestión · Capital Center</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: sobrio, financiero, de directorio
    IDEA: un informe de gestión vivo, leído de SAP, con el ciclo contrato → cobro → costo → resultado
    PICTURE: tarjetas de indicadores con su variación mensual y gráficos limpios por edificio
-   COLOUR and TYPE: tokens del sistema ProShop (morado, menta, azul, rojo, ámbar); Archivo + Inter + JetBrains Mono
+   COLOUR and TYPE: tokens del sistema ProShop (morado, menta, azul, rojo, ámbar); Archivo + Inter (números en Inter con cifras tabulares)
    LAYOUT: menú lateral claro, barra de filtros fija, contenido en grilla de 12 columnas */
 :root{
  --paper:#ffffff;--paper-deep:#f5f6fa;--paper-raised:#ffffff;--paper-raised-2:#f7f6fb;
@@ -18,7 +18,7 @@
  --rust:#6d28d9;--rust-dark:#5b21b6;--moss:#14b88a;--moss-ink:#0a7a5a;--blue:#2563eb;--danger:#dc2626;--warn:#b45309;
  --ring:rgba(109,40,217,.22);
  --shadow-sm:0 1px 2px rgba(27,23,48,.06);--shadow-md:0 4px 14px rgba(27,23,48,.08);
- --font-display:"Archivo",Inter,system-ui,sans-serif;--font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+ --font-display:"Archivo",Inter,system-ui,sans-serif;--font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--font-num:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
  --r-card:10px;--r-ctl:6px;color-scheme:light}
 [data-theme=dark]{
  --paper:#0f0e17;--paper-deep:#151421;--paper-raised:#1a1927;--paper-raised-2:#232137;
@@ -32,8 +32,9 @@ body{font:400 1rem/1.55 var(--font-body);color:var(--ink);background:var(--paper
 h1,h2,h3{margin:0;font-family:var(--font-display);line-height:1.15;letter-spacing:-.01em}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--rust);outline-offset:2px}
-.num,td.r{font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:500}
+.num,td.r{font-family:var(--font-num);font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:500}
 .mut{color:var(--ink-faint)}
+.num,td.r,.kpi .n,.card .n,.dt,.vb .v,.vb .x,.dl,.pv span,.seg button,.ia li b,.i,svg text{font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1}
 
 /* Botones y campos */
 .btn-primary,.btn-mint,.btn-ghost,.btn-danger,.bp,.bs{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:var(--r-ctl);font-weight:600;padding:.5rem 1rem;min-height:40px;border:1px solid transparent;transition:background .15s,border-color .15s,box-shadow .15s;font-size:.95rem}
@@ -79,7 +80,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pv.on{border-color:var(--rust);box-shadow:0 0 0 3px var(--ring)}
 .pv:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
 .pv b{display:block;font-size:.88rem;font-weight:600;color:var(--ink)}
-.pv span{display:block;font:500 .76rem var(--font-mono);color:var(--ink-faint);margin-top:2px}
+.pv span{display:block;font:500 .76rem var(--font-num);color:var(--ink-faint);margin-top:2px}
 .sidefoot{margin-top:auto;padding:14px 10px 2px;font-size:.78rem;color:var(--ink-faint);border-top:1px solid var(--line);display:flex;gap:8px;align-items:flex-start}
 .sidefoot svg{width:16px;height:16px;flex:none;stroke:var(--moss-ink);fill:none;stroke-width:2;margin-top:1px}
 
@@ -89,7 +90,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .filters{margin-left:auto;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
 .filters label{font-size:.78rem;font-weight:600;color:var(--ink-faint);display:flex;align-items:center;gap:8px}
 .seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:var(--r-ctl);overflow:hidden;background:var(--paper-raised)}
-.seg button{border:0;background:transparent;padding:.35rem .8rem;font:600 .85rem var(--font-mono);min-height:34px;color:var(--ink-soft)}
+.seg button{border:0;background:transparent;padding:.35rem .8rem;font:600 .85rem var(--font-num);min-height:34px;color:var(--ink-soft)}
 .seg button[aria-pressed=true]{background:var(--rust);color:#fff}
 .theme{width:36px;min-height:36px;padding:0}
 .theme svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
@@ -107,7 +108,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .eyebrow{font:700 .7rem var(--font-body);color:var(--ink-faint);letter-spacing:.09em;text-transform:uppercase;margin-bottom:12px}
 
 /* Botón (i) */
-.i{all:unset;box-sizing:border-box;cursor:pointer;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line-strong);color:var(--ink-faint);font:700 11px/15px var(--font-mono);text-align:center;flex:none;display:inline-block;vertical-align:middle;transition:all .15s}
+.i{all:unset;box-sizing:border-box;cursor:pointer;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line-strong);color:var(--ink-faint);font:700 11px/15px var(--font-num);text-align:center;flex:none;display:inline-block;vertical-align:middle;transition:all .15s}
 .i:hover,.i[aria-expanded=true]{border-color:var(--rust);color:#fff;background:var(--rust)}
 .i:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
 .pop{position:absolute;z-index:90;max-width:320px;background:var(--paper-raised);color:var(--ink-soft);border:1px solid var(--line-strong);font-size:.86rem;line-height:1.5;padding:12px 14px;border-radius:var(--r-card);box-shadow:var(--shadow-md)}
@@ -117,10 +118,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
 .kpi{background:var(--paper-raised);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow-sm);padding:16px 18px;display:flex;flex-direction:column}
 .kpi .l{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:.82rem;font-weight:600;color:var(--ink-soft)}
-.kpi .n{font:600 clamp(1.25rem,1.7vw,1.7rem)/1.2 var(--font-mono);letter-spacing:-.02em;margin:10px 0 4px;white-space:nowrap}
+.kpi .n{font:700 clamp(1.25rem,1.7vw,1.7rem)/1.2 var(--font-num);letter-spacing:-.02em;margin:10px 0 4px;white-space:nowrap}
 .kpi .u{font-size:.78rem;color:var(--ink-faint)}
 .kpi.alt{border-top:3px solid var(--rust)}
-.dt{display:inline-flex;align-items:center;gap:4px;font:600 .75rem var(--font-mono);margin-top:8px;color:var(--ink-faint)}
+.dt{display:inline-flex;align-items:center;gap:4px;font:600 .75rem var(--font-num);margin-top:8px;color:var(--ink-faint)}
 .dt.good{color:var(--moss-ink)}.dt.bad{color:var(--danger)}
 
 /* Tarjetas del tablero */
@@ -131,7 +132,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .card .hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .card .tg{font:700 .65rem var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:var(--rust);border:1px solid currentColor;border-radius:999px;padding:.28rem .5rem;background:color-mix(in srgb,var(--rust) 7%,transparent)}
 .card .l{margin-top:12px;font-size:.92rem;font-weight:600;color:var(--ink-soft)}
-.card .n{font:600 clamp(1.5rem,2.2vw,2.05rem)/1.15 var(--font-mono);letter-spacing:-.02em;margin:8px 0 2px;white-space:nowrap}
+.card .n{font:700 clamp(1.5rem,2.2vw,2.05rem)/1.15 var(--font-num);letter-spacing:-.02em;margin:8px 0 2px;white-space:nowrap}
 .card .u{font-size:.8rem;color:var(--ink-faint)}
 .card .ft{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .card .ft .dt{margin:0}
@@ -150,8 +151,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .vb .c{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;gap:6px}
 .vb .b{border-radius:5px 5px 0 0;background:var(--rust);min-height:3px}
 .vb .b.lo{background:color-mix(in srgb,var(--rust) 28%,var(--paper-raised))}
-.vb .v{font:500 .75rem var(--font-mono);color:var(--ink-soft);white-space:nowrap}
-.vb .x{font:600 .8rem var(--font-mono);border-top:1px solid var(--line-strong);padding-top:8px;color:var(--ink-soft)}
+.vb .v{font:500 .75rem var(--font-num);color:var(--ink-soft);white-space:nowrap}
+.vb .x{font:600 .8rem var(--font-num);border-top:1px solid var(--line-strong);padding-top:8px;color:var(--ink-soft)}
 .vb .stk{display:flex;flex-direction:column-reverse;border-radius:5px 5px 0 0;overflow:hidden}
 .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:.78rem;color:var(--ink-faint);margin-top:14px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
@@ -169,14 +170,14 @@ td.r,th.r{text-align:right}
 tbody tr.ck{cursor:pointer;transition:background .12s}tbody tr.ck:hover{background:var(--paper-raised-2)}
 tbody tr.ck td:first-child{font-weight:600}
 tfoot td{font-weight:700;background:var(--paper-raised-2);border-top:1px solid var(--line-strong)}
-.dl{font-family:var(--font-mono);white-space:nowrap;font-weight:600;font-size:.85rem;color:var(--ink-faint)}
+.dl{font-family:var(--font-num);white-space:nowrap;font-weight:600;font-size:.85rem;color:var(--ink-faint)}
 .dl.up{color:var(--danger)}.dl.dn{color:var(--moss-ink)}
 
 /* IA */
 .ia{background:var(--paper-raised);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow-sm);padding:20px 22px;position:relative;overflow:hidden}
 .ia::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--rust),var(--blue),var(--moss))}
 .ia h3{font-size:1rem;font-weight:700;display:flex;gap:8px;align-items:center;margin-bottom:12px}
-.ia ul{margin:0;padding-left:20px;color:var(--ink-soft)}.ia li{margin:7px 0}.ia li b{color:var(--ink);font-family:var(--font-mono);font-weight:600;font-size:.94em}
+.ia ul{margin:0;padding-left:20px;color:var(--ink-soft)}.ia li{margin:7px 0}.ia li b{color:var(--ink);font-family:var(--font-num);font-weight:600;font-size:.94em}
 .ask{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
 .ask input{flex:1;min-width:220px;min-height:44px}
 .ask .bp{min-height:44px}
@@ -459,9 +460,9 @@ function lineChart(id,labels,series,fy,mn0){CH.push({id,draw:el=>{
   const W=el.clientWidth,H=el.clientHeight;if(!W)return;const L=W<520?44:64,R=14,Tp=14,B=30;
   const all=series.flatMap(s=>s.v);let mn=mn0!=null?mn0:Math.min(...all),mx=Math.max(...all);if(mx===mn)mx=mn+1;const pad=(mx-mn)*.1;mx+=pad;if(mn0==null)mn=Math.max(0,mn-pad);
   const X=i=>L+(i/(labels.length-1))*(W-L-R),Y=v=>Tp+(1-(v-mn)/(mx-mn))*(H-Tp-B);
-  let g='';for(let k=0;k<=4;k++){const v=mn+(mx-mn)*k/4;const y=Y(v);g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" style="stroke:var(--line)"/><text x="${L-8}" y="${y+4}" text-anchor="end" font-size="11.5" font-family="JetBrains Mono, monospace" style="fill:var(--ink-faint)">${fy(v)}</text>`}
+  let g='';for(let k=0;k<=4;k++){const v=mn+(mx-mn)*k/4;const y=Y(v);g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" style="stroke:var(--line)"/><text x="${L-8}" y="${y+4}" text-anchor="end" font-size="11.5" font-family="Inter, sans-serif" style="fill:var(--ink-faint)">${fy(v)}</text>`}
   const step=W<520?3:labels.length>8?2:1;
-  labels.forEach((l,i)=>{if(i%step===0||i===labels.length-1)g+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="11.5" font-family="JetBrains Mono, monospace" style="fill:var(--ink-faint)">${l}</text>`});
+  labels.forEach((l,i)=>{if(i%step===0||i===labels.length-1)g+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="11.5" font-family="Inter, sans-serif" style="fill:var(--ink-faint)">${l}</text>`});
   if(series.length===1){const s=series[0];g+=`<polygon points="${X(0)},${Y(mn)} ${s.v.map((v,i)=>X(i)+','+Y(v)).join(' ')} ${X(s.v.length-1)},${Y(mn)}" style="fill:${s.c};opacity:.08"/>`}
   series.forEach(s=>{g+=`<polyline points="${s.v.map((v,i)=>X(i)+','+Y(v)).join(' ')}" style="fill:none;stroke:${s.c}" stroke-width="${s.w||2.5}" ${s.d?'stroke-dasharray="6 5"':''} stroke-linejoin="round"/>`;const li=s.v.length-1;g+=`<circle cx="${X(li)}" cy="${Y(s.v[li])}" r="4" style="fill:${s.c};stroke:var(--paper-raised)" stroke-width="2"/>`});
   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`;
